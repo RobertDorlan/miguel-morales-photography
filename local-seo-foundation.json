@@ -1,0 +1,35 @@
+{
+  "business_name": "Miguel Morales - SMOU_SHOTS",
+  "model": "mobile photographer",
+  "experience_years": 4,
+  "service_areas": [
+    "Dublin",
+    "Kildare"
+  ],
+  "services": [
+    "family-maternity",
+    "portraits",
+    "commercial",
+    "weddings",
+    "newborn-baby",
+    "events",
+    "creative-editorial"
+  ],
+  "priority_services": [
+    "family-maternity",
+    "portraits",
+    "commercial"
+  ],
+  "instagram": "https://www.instagram.com/smou_shots/",
+  "phone": null,
+  "email": null,
+  "domain": null,
+  "operating_base": null,
+  "google_business_profile": "not created",
+  "contact_channels_planned": [
+    "WhatsApp",
+    "email",
+    "website form"
+  ],
+  "indexation": "noindex,nofollow"
+}

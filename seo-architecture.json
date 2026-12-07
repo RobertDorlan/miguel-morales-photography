@@ -1,0 +1,49 @@
+{
+  "status": "local-preview",
+  "indexation": "noindex,nofollow",
+  "homepage": "/",
+  "services": [
+    {
+      "slug": "family-maternity",
+      "name": "Family & Maternity",
+      "priority": true
+    },
+    {
+      "slug": "portraits",
+      "name": "Portraits",
+      "priority": true
+    },
+    {
+      "slug": "commercial",
+      "name": "Commercial",
+      "priority": true
+    },
+    {
+      "slug": "weddings",
+      "name": "Weddings",
+      "priority": false
+    },
+    {
+      "slug": "newborn-baby",
+      "name": "Newborn & Baby",
+      "priority": false
+    },
+    {
+      "slug": "events",
+      "name": "Events",
+      "priority": false
+    },
+    {
+      "slug": "creative-editorial",
+      "name": "Creative & Editorial",
+      "priority": false
+    }
+  ],
+  "canonical": null,
+  "languages": {
+    "current": "en",
+    "secondary": "es",
+    "separate_urls": "implemented locally",
+    "hreflang": "pending domain"
+  }
+}
