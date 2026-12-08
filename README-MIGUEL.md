@@ -5,3 +5,5 @@ El asistente prepara WebP, textos alternativos bilingües y actualiza portfolio/
 Colecciones: weddings, commercial, newborn-baby, portraits, family-maternity, events, creative-editorial.
 Si aparece Allow, utiliza solo permisos específicos de la tarea cuando estén disponibles. No autorices acceso general al ordenador ni compartas credenciales. Si falla una validación, no fuerces la publicación.
 Sistema activado. Puedes publicar sin aprobación de Robert. La comprobación programada se realiza cada 15 minutos aproximadamente, con posibles retrasos.
+
+Publicador: Copilot utiliza publish_portfolio.py para añadir, validar, hacer commit, push y comprobar producción. Requiere Python 3.10+ y las dependencias de requirements-portfolio.txt. La instalación inicial y los permisos específicos de ejecución dependen de Windows y Copilot. No requiere revisión de Robert.

@@ -16,7 +16,13 @@ if not a.dry_run:
  git('pull','--ff-only','origin','miguel-portfolio')
  require(git('rev-list','--count','origin/miguel-portfolio..HEAD')=='0','Unexpected unpublished commits')
 for alt in (a.alt_en,a.alt_es):require(1<=len(alt.strip())<=250 and all(ord(c)>=32 for c in alt),'Invalid alt')
-with Image.open(a.photo) as im:
+def open_photo(path):
+ if path.suffix.lower() in ('.arw','.cr2','.cr3','.nef','.dng','.raf','.rw2'):
+  import rawpy
+  with rawpy.imread(str(path)) as raw:
+   return Image.fromarray(raw.postprocess(use_camera_wb=True, output_bps=8))
+ return Image.open(path)
+with open_photo(a.photo) as im:
  require(getattr(im,'n_frames',1)==1,'Animated image not supported')
  im=ImageOps.exif_transpose(im).convert('RGB');im.thumbnail((1800,1800))
  clean=Image.new('RGB',im.size);clean.paste(im);buf=io.BytesIO();clean.save(buf,format='WEBP',quality=85)
@@ -32,7 +38,7 @@ if a.dry_run:raise SystemExit(0)
 target.write_bytes(blob);manifest.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 git('add','--','portfolio/manifest.json','portfolio/'+rel)
 git('diff','--cached','--check')
-git('commit','-m','Publish portfolio photo: '+a.collection)
+git('-c','user.name=Miguel Morales','-c','user.email=366526023+smouphotography@users.noreply.github.com','commit','-m','Publish portfolio photo: '+a.collection)
 git('push','origin','HEAD:refs/heads/miguel-portfolio')
 print('Push complete. Waiting for production.',flush=True)
 url='https://robertdorlan.github.io/miguel-morales-photography/'
