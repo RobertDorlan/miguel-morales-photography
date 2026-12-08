@@ -1,5 +1,3 @@
-# Fotografías de Miguel — zona de preparación
-
-Sube únicamente fotografías autorizadas para publicación, sin datos privados ni GPS, preferiblemente WebP optimizado. El repositorio y todas sus ramas son públicos. Conserva los originales fuera de GitHub.
-
-Selecciona la carpeta de la colección correspondiente. Subir archivos aquí no los incorpora automáticamente al museo. Pide a Copilot que prepare la integración en ambas versiones de idioma, siguiendo las instrucciones del proyecto. Robert revisará los cambios antes de publicar. No hagas merge a main.
+# Fotografías de Miguel — publicación autónoma
+Sistema activo. Miguel está autorizado a publicar sus fotografías directamente en producción sin revisión de Robert ni Pull Request. Copilot debe validar, hacer commit y push a miguel-portfolio y verificar la publicación automática. No hacer merge a main ni modificar código, SEO o workflows.
+Guardar únicamente WebP autorizados en la carpeta correspondiente. En portfolio/manifest.json usar rutas relativas a portfolio para nuevas imágenes, por ejemplo newborn-baby/foto.webp (sin prefijo portfolio/), con alt_en, alt_es y rights_confirmed. Conservar originales fuera del repositorio público. La publicación programada se comprueba aproximadamente cada 15 minutos, sin garantía de plazo. Estas instrucciones sustituyen el procedimiento antiguo de revisión previa.
