@@ -1,0 +1,12 @@
+#contact{display:grid;grid-template-columns: .9fr 1.1fr;gap:6vw;padding:4vh 0 7vh;align-items:start}
+#cover{position:sticky;top:3vh}#cover img{height:clamp(580px,78vh,900px);object-position:center}
+#contact h1{font-size:clamp(38px,3.8vw,64px);margin:14px 0 18px;outline:none}
+.notice{color:#e1c9a7;font-size:14px;line-height:1.55;border-left:2px solid #d2ae76;padding-left:13px;margin:0 0 23px}
+#request:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 20px}
+label,dt{font-size:14px;color:#f0e7dc}em,.privacy{font-style:normal;color:#bdb2a4;font-size:13px}
+input,textarea,select{margin-top:5px;border:1px solid #534d46;background:#1a1917;color:#faf5eb;font:16px/1.35 Arial;width:100%;min-width:0;padding:12px;border-radius:2px;display:block;color-scheme:dark;min-height:47px}input::placeholder,textarea::placeholder{color:#afa699}textarea{resize:vertical}
+.wide{grid-column:1/-1}button{border:none;cursor:pointer;min-height:46px}.link,.ig{color:#e3c698;background:none;text-decoration:underline;text-underline-offset:4px;padding:8px 14px;font:14px Arial}.ig{padding-left:0;display:inline-block}
+button:disabled{opacity:.6;cursor:wait}.privacy{margin-top:18px;border-top:1px solid #433a30;padding:14px 0 2px}
+dt{color:#d8b887;font-size:13px}dd{margin:1px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}#success p{margin:24px 0 36px}#success a{display:inline-block}#error:not(:empty){color:#ffb7a3;margin:10px 0}#ref{font-size:17px}
+@media(max-width:950px){#contact{grid-template-columns:1fr;gap:22px;padding-top:20px}#cover{position:static}#cover img{height:22svh;min-height:148px;object-position:50% 38%}#contact section{max-width:660px;width:100%;margin:auto}#contact h1{font-size:clamp(33px,7vw,44px)}}
+@media(max-width:560px){#request:not([hidden]){grid-template-columns:minmax(0,1fr);gap:12px}#contact{margin:0 20px}#contact .gold{display:block;width:100%;font-size:11px;text-align:center}#contact .link{display:block;margin:auto}.notice{font-size:13px;margin-bottom:16px}#contact section{min-width:0}#cover img{min-height:124px;height:17svh}}

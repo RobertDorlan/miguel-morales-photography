@@ -10,10 +10,13 @@ require(IN.is_dir() and not IN.is_symlink(),'Invalid input')
 manifest=IN/'manifest.json'; require(manifest.is_file() and not manifest.is_symlink() and manifest.stat().st_size<=500000,'Invalid manifest')
 m=json.loads(manifest.read_text());require(type(m) is dict and set(m)==set(SLUGS),'Seven collections required')
 base=json.loads((ROOT/'portfolio-data.js').read_text().split(' = ',1)[1].strip().rstrip(';')); data=dict(collectionPhotos=[],imageAlt={},stockAuthor={},originals=[]); seen=set(); hashes=set(); copies=[]
+catalog=json.loads((ROOT/'image-seo-inventory.json').read_text())
+restricted={k for k,v in catalog.items() if v['status']=='portrait-publication-pending'}
 for i,slug in enumerate(SLUGS):
  rows=m[slug];require(type(rows) is list and 1<=len(rows)<=100,'Collection size'); group=[]
  for row in rows:
   require(type(row) is dict,'Invalid row'); path=row.get('file');require(type(path) is str,'Invalid path')
+  if path in restricted:continue
   if path in base['collectionPhotos'][i]:
    require(set(row)=={'file'},'Existing photo metadata immutable'); target=path; data['imageAlt'][target]=base['imageAlt'][path]
    if path in base['stockAuthor']:data['stockAuthor'][target]=base['stockAuthor'][path]
@@ -24,9 +27,9 @@ for i,slug in enumerate(SLUGS):
    for k in ('alt_en','alt_es'):require(type(row[k]) is str and 1<=len(row[k].strip())<=250 and not any(ord(c)<32 for c in row[k]),'Invalid alt')
    target='assets/portfolio-'+hashlib.sha256(p.read_bytes()).hexdigest()+'.webp';copies.append((p,target));data['imageAlt'][target]=[row['alt_en'],row['alt_es']];data['originals'].append(target)
   digest=hashlib.sha256((ROOT/target if path in base['collectionPhotos'][i] else p).read_bytes()).hexdigest();require(target not in seen and digest not in hashes,'Duplicate image');seen.add(target);hashes.add(digest);group.append(target)
- data['collectionPhotos'].append(group)
+ require(group,'No eligible photos in collection');data['collectionPhotos'].append(group)
 require(sum(p.stat().st_size for p,target in copies)<=200_000_000,"Portfolio exceeds 200 MB new image budget")
-shutil.copytree(ROOT,OUT,ignore=shutil.ignore_patterns('.git','.github','tools','portfolio','__pycache__','portfolio-seed.json','.DS_Store','client-docs'))
+shutil.copytree(ROOT,OUT,ignore=shutil.ignore_patterns(*[Path(f).name for f in set(catalog)-seen],'.git','.github','tools','portfolio','__pycache__','portfolio-seed.json','.DS_Store','client-docs'))
 for p,target in copies:shutil.copyfile(p,OUT/target)
 (OUT/'portfolio-data.js').write_text('window.SMOU_PORTFOLIO = '+json.dumps(data,ensure_ascii=True,separators=(',',':'))+';\n')
 print('Validated',len(seen),'images;',len(copies),'originals')
@@ -41,25 +44,38 @@ for i,group in enumerate(data['collectionPhotos']):
   entry.update(collection=old_inventory[base['collectionPhotos'][i][0]]['collection'],position=pos,width=width,height=height,alt_en=data['imageAlt'][target][0],alt_es=data['imageAlt'][target][1]);inventory[target]=entry
 (OUT/'image-seo-inventory.json').write_text(json.dumps(inventory,ensure_ascii=True,indent=2))
 credits=json.loads((ROOT/'sample-photo-credits.json').read_text());(OUT/'sample-photo-credits.json').write_text(json.dumps([c for c in credits if c['file'] in seen],ensure_ascii=True,indent=2))
+from PIL import ImageOps
+thumb=OUT/'assets/thumb';thumb.mkdir(exist_ok=True)
+for path in sorted(seen):
+ with Image.open(OUT/path) as im:
+  ImageOps.fit(im.convert("RGB"),(320,240),method=Image.Resampling.LANCZOS).save(thumb/(Path(path).stem+'.jpg'),quality=83)
 for lang in ('en','es'):
  folder=OUT/('es/services' if lang=='es' else 'services')
- for page in folder.rglob('index.html'):
-  source=page.read_text(); index=1 if lang=='es' else 0
-  def update(match):
-   tag=match.group(1); old=re.search(r'src="([^"]+)"',tag).group(1); path='assets/'+old.rsplit('/',1)[-1]
-   groups=[i for i,g in enumerate(base['collectionPhotos']) if path in g]
-   if not groups:return match.group(0)
-   i=groups[0]; group=data['collectionPhotos'][i]; target=path if path in group else group[0]
-   if any(x in data['originals'] for x in group):target=next(x for x in group if x in data['originals'])
-   e=inventory[target];prefix=old[:old.index('assets/')]; tag=re.sub(r'src="[^"]+"',lambda _: 'src="'+prefix+target+'"',tag);tag=re.sub(r'alt="[^"]*"',lambda _: 'alt="'+html.escape(data['imageAlt'][target][index],quote=True)+'"',tag)
-   for key in ('width','height'):tag=re.sub(key+r'="[0-9]+"',lambda _:key+'="'+str(e[key])+'"',tag)
-   credit=match.group(3)
-   if target in data['originals']:credit='Fotografía de Miguel Morales' if index else 'Photograph by Miguel Morales'
-   elif target in data['stockAuthor']:credit=('Fotografía de muestra — Autor: ' if index else 'Sample photograph — Photographer: ')+html.escape(data['stockAuthor'][target])
-   elif target!=path:credit='Imagen de muestra' if index else 'Illustrative sample'
-   return tag+match.group(2)+credit+'</span>'
-  result=re.sub(r'(<img[^>]+>)([\s\S]*?<span class="credit">)([^<]*)</span>',update,source);page.write_text(result)
-
+ index=int(lang=='es')
+ def figure(i,prefix):
+  group=data['collectionPhotos'][i]
+  path=next((x for x in group if x in data['originals']),group[0])
+  e=inventory[path];alt=html.escape(data['imageAlt'][path][index])
+  label=('Sample','Muestra')[index]
+  if path in data['originals']:label='© Miguel Morales'
+  elif path in data['stockAuthor']:label+=' · '+html.escape(str(data['stockAuthor'][path]))
+  else:label=('AI preview','Muestra de IA')[index]
+  return f'<figure><img src="{prefix}{path}" alt="{alt}" width="{e["width"]}" height="{e["height"]}"><figcaption>{label}</figcaption></figure>'
+ for page in list(folder.rglob('index.html'))+[folder.parent/'contact/index.html']:
+  source=page.read_text()
+  prefix='../'*len(page.parent.relative_to(OUT).parts)
+  if page.parent==folder:
+   ids=[4,3,1,0,2,5,6]
+   for tag in re.findall(r'<a[^>]*data-id="[^"]+"[^>]*>',source):
+    slug=re.search(r'href="(?:\./)?([a-z-]+)/"',tag)
+    if slug:ids[int(re.search(r'data-id="(\d+)"',tag)[1])]=SLUGS.index(slug[1])
+   cards=[figure(i,prefix) for i in ids]
+   start=source.index('const cards=')+len('const cards=')
+   _,end=json.JSONDecoder().raw_decode(source[start:])
+   source=source[:start]+json.dumps(cards).replace('<',chr(92)+'u003c')+source[start+end:]
+   first=cards[0]
+  else:first=figure(6 if page.parent.name=='contact' else SLUGS.index(page.parent.name),prefix)
+  page.write_text(re.sub(r'<figure>.*?</figure>',lambda _:first,source,count=1,flags=re.S))
 # Deterministic release marker, excluding the marker itself.
 h=hashlib.sha256()
 for f in sorted(OUT.rglob('*')):
