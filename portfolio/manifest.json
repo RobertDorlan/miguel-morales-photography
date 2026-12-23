@@ -1,7 +1,19 @@
 {
   "weddings": [
     {
+      "file": "weddings/72acab5778a0c97dba87f98bb94d48b8.webp",
+      "alt_en": "Square Kronoly ad for WhatsApp booking with the slogan “Your time. Reimagined.”",
+      "alt_es": "Anuncio cuadrado de Kronoly sobre reservas por WhatsApp, con el lema «Your time. Reimagined.»",
+      "rights_confirmed": true
+    },
+    {
       "file": "assets/f3b495d40cf115bd80bf.webp"
+    },
+    {
+      "file": "weddings/62bea4f2cd0b4ee7139390e112a7410c.webp",
+      "alt_en": "Vertical Kronoly ad for WhatsApp booking with the slogan “Your time. Reimagined.”",
+      "alt_es": "Anuncio vertical de Kronoly sobre reservas por WhatsApp, con el lema «Your time. Reimagined.»",
+      "rights_confirmed": true
     },
     {
       "file": "assets/8f611f15864c50d9d9e9.webp"
