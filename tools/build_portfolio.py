@@ -62,18 +62,18 @@ for lang in ('en','es'):
   if path in data['originals']:label='© Miguel Morales'
   elif path in data['stockAuthor']:label+=' · '+html.escape(str(data['stockAuthor'][path]))+' / Unsplash'
   else:label=('AI preview','Muestra de IA')[index]
-  if page.parent==folder and ' · ' in label:
+  if page.parent.name in ('services','gallery') and ' · ' in label:
    kind,source=label.split(' · ',1)
    label=f'{kind}<span class="source"> · {source}</span>'
   return f'<figure data-cover="{i}"><img src="{prefix}{path}" alt="{alt}" width="{e["width"]}" height="{e["height"]}"><figcaption>{label}</figcaption></figure>'
- # Re-resolve every cover against this release. Removed photos must never survive in Services.
- for page in folder.rglob('index.html'):
+ # Re-resolve every cover against this release. Removed photos must never survive in Services or Gallery.
+ for page in [*folder.rglob('index.html'),folder.parent/'gallery/index.html']:
   prefix='../'*len(page.parent.relative_to(OUT).parts)
   def cover(match):
    room,preferred=match.groups()
    return figure(int(room),prefix,preferred)
   markup,count=re.subn(r'<figure data-cover="([0-6])"><img src="(?:\.\./)+(assets/[^"]+)"[^>]*>.*?</figure>',cover,page.read_text(),flags=re.S)
-  require(count==(7 if page.parent==folder else 1),'Missing service cover: '+str(page))
+  require(count==(7 if page.parent.name in ('services','gallery') else 1),'Missing service cover: '+str(page))
   page.write_text(markup)
 # Deterministic release marker, excluding the marker itself.
 h=hashlib.sha256()
