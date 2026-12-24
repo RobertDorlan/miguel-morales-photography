@@ -51,10 +51,10 @@ body.exhibition-open .stage{height:100dvh}
 .gx .gx-progress i{height:100%;display:block;background:var(--g);transition:width .25s ease}
 .gx #gxGrid img{width:100%;height:100%;object-fit:cover}
 .gx[data-layout=grid] .gx-stage,.gx[data-layout=grid] .gx-info{display:none}
-.gx[data-layout=grid] .gx-title{display:flex;align-items:center;gap:24px;padding-block:2vh}
+.gx[data-layout=grid] .gx-title{display:grid;justify-items:center;gap:clamp(4px,.75vh,10px);padding-block:clamp(8px,1.5vh,20px)}
 .gx[data-layout=grid] #gxTitle{font-style:normal;font-size:clamp(40px,5vw,80px);margin:0}
 .gx[data-layout=grid] #gxLabel{display:none}
-.gx[data-layout=grid] #gxHint{display:block;margin:0 0 0 auto;color:var(--muted);font-size:14px;text-align:right}
+.gx[data-layout=grid] #gxHint{display:block;margin:0;color:var(--muted);font-size:14px}
 .gx[data-layout=grid] #gxGrid{grid-row:3;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(138px,17vw,400px);gap:clamp(9px,1vw,22px);
  padding:8px var(--edge) 3vw;overflow:auto;align-content:start;scroll-padding:14px;overscroll-behavior:contain}
 .gx #gxGrid button{position:relative;grid-column:span 3;display:block;padding:0;border:0;overflow:hidden;border-radius:0;background:#211c17}
@@ -120,9 +120,9 @@ body.exhibition-open .stage{height:100dvh}
  .gx #gxLanguage,.gx #gxExit{position:absolute;right:12px;top:calc(7px + env(safe-area-inset-top));z-index:6}
  .gx[data-layout=immersive] #gxLanguage{right:60px}
  .gx #gxContact{grid-row:4;margin:9px var(--edge) 0;justify-content:space-between;z-index:3}
- .gx[data-layout=grid] .gx-title{display:block;text-align:left;padding-block:12px 4px}
+ .gx[data-layout=grid] .gx-title{padding-block:12px 8px}
  .gx[data-layout=grid] #gxTitle{font-size:clamp(26px,7.5vw,39px)}
- .gx[data-layout=grid] #gxHint{font-size:12px;margin:6px 0;text-align:left}
+ .gx[data-layout=grid] #gxHint{font-size:12px}
  .gx[data-layout=grid] #gxGrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:33vw;gap:9px;padding:6px var(--edge) 16px}
  .gx[data-layout=grid] #gxGrid button:nth-child(n){grid-column:span 1;grid-row:span 1}
  .gx[data-layout=grid] #gxGrid button:is(:nth-child(6n+1),:nth-child(6n+5)){grid-row:span 2}
@@ -151,7 +151,7 @@ body.exhibition-open .stage{height:100dvh}
  .gx #gxBack{border:0;padding:4px;font-size:12px}
  .gx #gxContact{padding:4px 7px;font-size:12px;min-height:38px}
  .gx[data-layout=grid] #gxTitle,.gx[data-layout=immersive] #gxTitle{font-size:24px;margin:0}
- .gx[data-layout=grid] .gx-title{padding-block:5px}
+ .gx[data-layout=grid] .gx-title{gap:2px;padding-block:5px}
  .gx #gxCredit{font-size:11px}
  .gx[data-layout=immersive] .gx-title{bottom:69px}
  .gx[data-layout=immersive] .gx-info{padding:60px var(--edge) 6px}
