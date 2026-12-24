@@ -1,0 +1,76 @@
+/* Shared shell for the entrance, Grand Hall, collections and editorial pages. */
+@font-face{font-family:DM;src:url(dm-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DM;src:url(dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+ --night:#131210;
+ --wall:radial-gradient(ellipse at 50% 35%,#392f25 0,#241f1a 42%,#131210 81%);
+ --ivory:#faf6ef;--gold40:#dec293;--hair:#dec29342;
+ --bar:clamp(80px,7vw,104px);
+ color-scheme:dark;
+}
+html:root,html body{background-color:var(--night);color:var(--ivory)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:var(--wall);z-index:-1}
+body{isolation:isolate}
+body>header.sm-top{
+ box-sizing:border-box;display:flex;flex-flow:row nowrap;justify-content:space-between;align-items:center;
+ position:relative;inset:auto;z-index:65;height:calc(var(--bar) + env(safe-area-inset-top));
+ padding:env(safe-area-inset-top) 5% 0;gap:10px;font:400 16px/1.5 DM,Arial,sans-serif;
+ background:linear-gradient(180deg,#050505de,transparent);border:0;
+}
+body.gold>header.sm-top{position:fixed;inset:0 0 auto}
+.sm-top :is(button,a){box-sizing:border-box;pointer-events:auto;color:var(--ivory);text-decoration:none;cursor:pointer}
+.sm-top :is(button,a):focus-visible{outline:2px solid var(--gold40);outline-offset:3px}
+body .sm-top #brandHome.mm-brand{
+ display:flex;align-items:center;justify-content:flex-start;flex:none;gap:clamp(12px,1vw,22px);
+ width:auto;min-height:46px;padding:0;border:0;background:none;text-align:left;max-width:none;white-space:nowrap;
+}
+body .sm-top #brandHome.mm-brand .mm-signature{
+ width:clamp(65px,5.25vw,96px);height:auto;color:var(--gold40);scale:1;transform:none
+}
+body .sm-top #brandHome.mm-brand span{font:700 clamp(13px,1.05vw,17px)/1.6 DM,Arial,sans-serif;letter-spacing:.11em}
+body .sm-top #brandHome.mm-brand span small{text-transform:uppercase;display:block;color:var(--gold40);font:400 .76em/1.65 DM,Arial,sans-serif;letter-spacing:.19em}
+body .sm-top #brandHome br{display:none}
+.sm-top .mm-menu{margin-left:auto;position:relative;flex:none}
+.sm-top #hamburger{display:none}
+body .sm-top #museumMenu{
+ display:flex;align-items:center;flex-flow:row nowrap;gap:clamp(6px,1.1vw,26px);
+ width:auto;position:static;background:none;box-shadow:none;padding:0;border:0;transform:none;
+}
+body header.sm-top #museumMenu :is(a,button):not([hidden]){
+ display:flex;justify-content:center;align-items:center;min-height:44px;min-width:40px;
+ width:auto;padding:8px .5vw;white-space:nowrap;background:none;border:0;border-radius:0;
+ font:400 clamp(12px,.84vw,15px)/1.5 DM,Arial,sans-serif!important;letter-spacing:.115em!important;
+ color:var(--ivory);text-transform:uppercase!important;text-shadow:0 1px 5px #000;
+}
+body header.sm-top #museumMenu :is(a,button):is(:hover,[aria-current]),
+body.in-hall .sm-top #museumMenu #menuOpen{color:var(--gold40);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+@media(min-width:701px) and (max-width:920px){
+ body>header.sm-top{padding-inline:3%}
+ body .sm-top #museumMenu{gap:4px}
+ body header.sm-top #museumMenu :is(a,button):not([hidden]){letter-spacing:.065em!important}
+}
+@media(max-width:700px){
+ :root{--bar:68px}
+ body .sm-top #hamburger{display:grid;align-content:center;justify-items:center;gap:6px;min-height:46px;width:46px;padding:0;background:none;border:0}
+ .sm-top #hamburger span{width:26px;height:1.5px;background:var(--ivory);box-shadow:0 1px 4px #0009}
+ .sm-top #hamburger[aria-expanded=true] span:first-child{transform:translateY(7.5px) rotate(45deg)}
+ .sm-top #hamburger[aria-expanded=true] span:nth-child(2){opacity:0}
+ .sm-top #hamburger[aria-expanded=true] span:last-child{transform:translateY(-7.5px) rotate(-45deg)}
+ body .sm-top #museumMenu:not(.open){display:none}
+ body .sm-top #museumMenu.open{
+  position:absolute;display:flex;flex-direction:column;right:0;top:calc(100% + 6px);width:min(300px,90vw);gap:0;
+  background:#151310fc;border:1px solid var(--hair);box-shadow:0 16px 42px #0009;padding:5px 18px;
+  max-height:calc(100dvh - var(--bar) - 16px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain
+ }
+ body header.sm-top #museumMenu.open :is(a,button):not([hidden]){width:100%;justify-content:flex-start;min-height:50px;border-bottom:1px solid var(--hair);padding-inline:6px;flex-shrink:0}
+ body header.sm-top #museumMenu.open :is(a,button):last-child{border-bottom:0}
+}
+@media(max-width:920px){
+ body .sm-top #brandHome.mm-brand span{font-size:12px}
+ body .sm-top #brandHome.mm-brand .mm-signature{width:58px}
+}
+@media(max-height:500px){
+ :root{--bar:50px}
+ body .sm-top #brandHome.mm-brand .mm-signature{width:54px}
+}
+@media(forced-colors:active){.sm-top #hamburger span{border-top:1px solid ButtonText}}

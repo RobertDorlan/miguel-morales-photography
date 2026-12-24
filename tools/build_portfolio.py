@@ -52,30 +52,29 @@ for path in sorted(seen):
 for lang in ('en','es'):
  folder=OUT/('es/services' if lang=='es' else 'services')
  index=int(lang=='es')
- def figure(i,prefix):
+ def figure(i,prefix,preferred):
   group=data['collectionPhotos'][i]
-  path=next((x for x in group if x in data['originals']),group[0])
+  path=preferred if preferred in group else next(
+   (x for x in group if x in data['originals']),
+   next((x for x in group if x in data['stockAuthor']),group[0]))
   e=inventory[path];alt=html.escape(data['imageAlt'][path][index])
   label=('Sample','Muestra')[index]
   if path in data['originals']:label='© Miguel Morales'
-  elif path in data['stockAuthor']:label+=' · '+html.escape(str(data['stockAuthor'][path]))
+  elif path in data['stockAuthor']:label+=' · '+html.escape(str(data['stockAuthor'][path]))+' / Unsplash'
   else:label=('AI preview','Muestra de IA')[index]
-  return f'<figure><img src="{prefix}{path}" alt="{alt}" width="{e["width"]}" height="{e["height"]}"><figcaption>{label}</figcaption></figure>'
- for page in list(folder.rglob('index.html'))+[folder.parent/'contact/index.html']:
-  source=page.read_text()
+  if page.parent==folder and ' · ' in label:
+   kind,source=label.split(' · ',1)
+   label=f'{kind}<span class="source"> · {source}</span>'
+  return f'<figure data-cover="{i}"><img src="{prefix}{path}" alt="{alt}" width="{e["width"]}" height="{e["height"]}"><figcaption>{label}</figcaption></figure>'
+ # Re-resolve every cover against this release. Removed photos must never survive in Services.
+ for page in folder.rglob('index.html'):
   prefix='../'*len(page.parent.relative_to(OUT).parts)
-  if page.parent==folder:
-   ids=[4,3,1,0,2,5,6]
-   for tag in re.findall(r'<a[^>]*data-id="[^"]+"[^>]*>',source):
-    slug=re.search(r'href="(?:\./)?([a-z-]+)/"',tag)
-    if slug:ids[int(re.search(r'data-id="(\d+)"',tag)[1])]=SLUGS.index(slug[1])
-   cards=[figure(i,prefix) for i in ids]
-   start=source.index('const cards=')+len('const cards=')
-   _,end=json.JSONDecoder().raw_decode(source[start:])
-   source=source[:start]+json.dumps(cards).replace('<',chr(92)+'u003c')+source[start+end:]
-   first=cards[0]
-  else:first=figure(6 if page.parent.name=='contact' else SLUGS.index(page.parent.name),prefix)
-  page.write_text(re.sub(r'<figure>.*?</figure>',lambda _:first,source,count=1,flags=re.S))
+  def cover(match):
+   room,preferred=match.groups()
+   return figure(int(room),prefix,preferred)
+  markup,count=re.subn(r'<figure data-cover="([0-6])"><img src="(?:\.\./)+(assets/[^"]+)"[^>]*>.*?</figure>',cover,page.read_text(),flags=re.S)
+  require(count==(7 if page.parent==folder else 1),'Missing service cover: '+str(page))
+  page.write_text(markup)
 # Deterministic release marker, excluding the marker itself.
 h=hashlib.sha256()
 for f in sorted(OUT.rglob('*')):

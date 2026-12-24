@@ -7,14 +7,6 @@
   const start = () => {
     const es = document.documentElement.lang === 'es';
     const t = (en,sp) => es ? sp : en;
-    const nav = get('toggle');
-    const close = () => nav.setAttribute('aria-expanded','false');
-    nav.onclick = () => nav.setAttribute('aria-expanded', String(nav.getAttribute('aria-expanded') !== 'true'));
-    nav.parentElement.onkeydown = e => {
-      if(e.key === 'Escape' && nav.getAttribute('aria-expanded') === 'true'){close();nav.focus();}
-    };
-    document.onclick = e => { if (!e.target.closest('nav')) close(); };
-    document.onfocusin = e => { if (!e.target.closest('nav')) close(); };
     if (draft) for (const link of document.querySelectorAll('a[href]')) {
       if (link.getAttribute('href').startsWith('#')) continue;
       const u = new URL(link.href);
@@ -82,7 +74,7 @@
         document.title=doc.title;
         document.querySelector('meta[name=description]').content=doc.querySelector('meta[name=description]').content;
         document.body.replaceWith(document.adoptNode(doc.body));
-        start();get('switch').focus({preventScroll:true});
+        setupSiteMenu();start();get('switch').focus({preventScroll:true});
       } catch {
         if (opener.isConnected && confirm(t('Reload in the other language? Unsaved text will be lost.','¿Recargar en el otro idioma? Se perderá el texto escrito.'))) location.assign(dest);
       }
