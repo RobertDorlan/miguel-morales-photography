@@ -31,7 +31,10 @@ body .sm-top #brandHome.mm-brand span{font:700 clamp(13px,1.05vw,17px)/1.6 DM,Ar
 body .sm-top #brandHome.mm-brand span small{text-transform:uppercase;display:block;color:var(--gold40);font:400 .76em/1.65 DM,Arial,sans-serif;letter-spacing:.19em}
 body .sm-top #brandHome br{display:none}
 .sm-top .mm-menu{margin-left:auto;position:relative;flex:none}
-.sm-top #hamburger{display:none}
+.sm-top #hamburger{display:none;height:46px}
+.sm-top #museumMenu [hidden]{display:none!important}
+.sm-top #brandHome,.sm-top #museumMenu{font:400 12px/1.5 DM,Arial,sans-serif;letter-spacing:1.5px}
+.sm-top{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body .sm-top #museumMenu{
  display:flex;align-items:center;flex-flow:row nowrap;gap:clamp(6px,1.1vw,26px);
  width:auto;position:static;background:none;box-shadow:none;padding:0;border:0;transform:none;
@@ -39,15 +42,14 @@ body .sm-top #museumMenu{
 body header.sm-top #museumMenu :is(a,button):not([hidden]){
  display:flex;justify-content:center;align-items:center;min-height:44px;min-width:40px;
  width:auto;padding:8px .5vw;white-space:nowrap;background:none;border:0;border-radius:0;
- font:400 clamp(12px,.84vw,15px)/1.5 DM,Arial,sans-serif!important;letter-spacing:.115em!important;
- color:var(--ivory);text-transform:uppercase!important;text-shadow:0 1px 5px #000;
+ font:inherit;letter-spacing:inherit;appearance:none;
+ color:var(--ivory);text-transform:uppercase;text-shadow:0 1px 5px #000;
 }
 body header.sm-top #museumMenu :is(a,button):is(:hover,[aria-current]),
 body.in-hall .sm-top #museumMenu #menuOpen{color:var(--gold40);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
 @media(min-width:701px) and (max-width:920px){
  body>header.sm-top{padding-inline:3%}
  body .sm-top #museumMenu{gap:4px}
- body header.sm-top #museumMenu :is(a,button):not([hidden]){letter-spacing:.065em!important}
 }
 @media(max-width:700px){
  :root{--bar:68px}

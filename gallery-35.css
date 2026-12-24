@@ -166,7 +166,7 @@ body.exhibition-open .stage{height:100dvh}
 
 /* The mosaic uses the museum's main navigation. Keep viewer controls in full view. */
 #detail.gx{background:var(--wall)}
-body.exhibition-open:has(#detail[data-layout=grid])>header.sm-top{display:flex!important;border-bottom:1px solid var(--hair)}
+body.exhibition-open:has(#detail[data-layout=grid])>header.sm-top{display:flex!important;box-shadow:inset 0 -1px var(--hair)}
 #detail.gx[data-layout=grid]{padding-top:calc(var(--bar) + env(safe-area-inset-top))}
 .gx[data-layout=grid] .gx-logo,.gx[data-layout=grid] #gxLanguage{display:none}
 .gx[data-layout=grid] .gx-head{display:flex;position:relative;grid-row:1;min-height:0;padding:4px var(--edge);border:0;gap:6px}
