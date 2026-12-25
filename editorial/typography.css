@@ -1,0 +1,48 @@
+/* Shared type scale for the museum and its editorial pages. */
+body .sm-top #brandHome.mm-brand span small{font-size:max(10.5px,.76em)}
+body:not(.in-hall):not(.seamless-enter) #enter{font-size:13px}
+body:not(.in-hall) #copy #desc{font-size:clamp(15px,1.15vw,19px)}
+body.in-hall #exploreGallery{font-size:14px;letter-spacing:.025em}
+body.in-hall.hall-directions #status{font-size:11px;letter-spacing:1px}
+body.in-hall :is(#roomIndex,#museumBack){font-size:12px;letter-spacing:1px}
+body.in-hall.hall-directions #prev::after,body.in-hall.hall-directions #next::before{
+ font-size:clamp(13px,1.35vw,16px);overflow-wrap:anywhere
+}
+.gx[data-layout=grid] #gxHint{font-size:14px}
+.gx[data-layout=grid] #gxGrid button span{font-size:12px;overflow-wrap:anywhere}
+.gx[data-layout=grid] #gxGrid button small{font-size:clamp(11px,1.6vw,12px)}
+.gx[data-layout=immersive] #gxLabel{font-size:12px}
+.gx[data-layout=immersive] #gxTitle{max-width:100%}
+@media(min-width:801px) and (min-height:501px){
+ .gx[data-layout=immersive] #gxTitle{font-size:clamp(40px,6vw,76px)}
+}
+@media(max-width:370px){
+ .gx[data-layout=grid] :is(#gxContact,#gxBack){font-size:13px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .gx[data-layout=grid] #gxHint{font-size:13px}
+ .gx[data-layout=immersive] #gxCredit{font-size:12px}
+}
+main .kicker,.contact .caption strong,.about .vertical,.session figcaption,
+.session .steps li:before,.collection-index figcaption,.service-choice figcaption,.choices .num{font-size:.75rem}
+.collection-index figcaption,.service-choice figcaption{line-height:1.35;overflow-wrap:anywhere}
+.choices .info{font-size:clamp(1rem,1.1vw,1.125rem);line-height:1.46}
+main .action,.contact #review textarea{font-size:1rem}
+.contact .note{font-size:.9375rem;line-height:1.5}
+@media(min-width:801px){
+ .about h1{font-size:clamp(3.75rem,7.2vw,5.5rem)}
+ .about .content p{font-size:clamp(1.12rem,1.5vw,1.25rem)}
+}
+@media(max-width:800px){
+ .directory .hall-link,.selection .ask,.session .breadcrumb,.contact label{font-size:.875rem}
+ .collection-index .name{font-size:clamp(1.25rem,4.7vw,1.875rem)}
+ .collection-index .meta,.about .caption{font-size:.8125rem}
+ .choices .name{font-size:clamp(1.25rem,4.8vw,1.7rem)}
+ .choices .info{font-size:.9375rem}
+ .session summary{font-size:1rem}
+ .contact .caption{font-size:.75rem}
+}
+@media(max-width:370px){
+ .collection-index{grid-auto-rows:minmax(170px,auto)}
+ .choices a{grid-template-columns:62px minmax(0,1fr) auto}
+}
