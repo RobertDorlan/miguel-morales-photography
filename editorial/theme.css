@@ -76,3 +76,15 @@ body.in-hall .sm-top #museumMenu #menuOpen{color:var(--gold40);text-decoration:u
  body .sm-top #brandHome.mm-brand .mm-signature{width:54px}
 }
 @media(forced-colors:active){.sm-top #hamburger span{border-top:1px solid ButtonText}}
+
+/* The aperture's brushed graphite, confined to interiors and the photo viewer.
+   The entrance and Grand Hall share body.gold and retain the original wall. */
+body:not(.gold), #detail.gx {
+ --night: #101011;
+ --wall: radial-gradient(ellipse at 50% 32%, #383839 0%, #232324 44%, var(--night) 86%);
+}
+body:not(.gold) :is(#review, option) { background-color: #202022 }
+body:is(:not(.gold), .exhibition-open) .sm-top #museumMenu.open { background-color: #151516fc }
+#detail.gx[data-layout=grid]::before { background: linear-gradient(transparent, #09090ae0) }
+#detail.gx[data-layout=immersive] { background: var(--wall) }
+#detail.gx[data-layout=immersive] .gx-stage::before { content: none }
