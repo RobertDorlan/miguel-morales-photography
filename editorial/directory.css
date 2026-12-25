@@ -86,3 +86,27 @@ main.selection{max-width:1440px}
  .choices .arrow{font-size:1rem}
  .selection .intro-row{align-items:flex-start;flex-direction:column;gap:4px}
 }
+
+/* Let the seven services share the space below the masthead.
+   Keep the rows free to grow when text wraps or zoom increases. */
+@media (min-width: 801px) {
+ main.selection {
+  --title: clamp(3rem, min(5.7vw, 9.9svh), 6.4rem);
+  --space: clamp(8px, min(2.5svh, 7svh - 34px), 42px);
+  padding-top: var(--space);
+ }
+ .selection .intro-row { margin-bottom: var(--space) }
+ .selection h1 { font-size: var(--title) }
+ .selection .choices {
+  height: min(50rem, calc(100svh - var(--bar) - 1.04 * var(--title) - 3 * var(--space)));
+  min-height: min-content;
+ }
+ .selection .choices a { padding-block: 3px }
+ .selection .choices .num { align-self: center; margin: 0 0 1.1em }
+ .selection .choices .name { font-size: clamp(1.35rem, min(max(1.55rem, 2.05vw), 3.75svh), 2.55rem) }
+ .selection .choices .info {
+  font-size: clamp(1rem, min(1.1vw, 2.05svh), 1.125rem);
+  line-height: 1.35;
+  margin-top: 3px;
+ }
+}
