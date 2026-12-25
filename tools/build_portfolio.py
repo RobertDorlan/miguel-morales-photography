@@ -58,14 +58,14 @@ for lang in ('en','es'):
    (x for x in group if x in data['originals']),
    next((x for x in group if x in data['stockAuthor']),group[0]))
   e=inventory[path];alt=html.escape(data['imageAlt'][path][index])
-  label=('Sample','Muestra')[index]
-  if path in data['originals']:label='© Miguel Morales'
-  elif path in data['stockAuthor']:label+=' · '+html.escape(str(data['stockAuthor'][path]))+' / Unsplash'
-  else:label=('AI preview','Muestra de IA')[index]
-  if page.parent.name in ('services','gallery') and ' · ' in label:
-   kind,source=label.split(' · ',1)
-   label=f'{kind}<span class="source"> · {source}</span>'
-  return f'<figure data-cover="{i}"><img src="{prefix}{path}" alt="{alt}" width="{e["width"]}" height="{e["height"]}"><figcaption>{label}</figcaption></figure>'
+  caption=''
+  if path in data['stockAuthor']:
+   kind=('Sample','Muestra')[index]
+   source=' · '+html.escape(str(data['stockAuthor'][path]))+' / Unsplash'
+   if page.parent.name in ('services','gallery'):
+    source=f'<span class="source">{source}</span>'
+   caption=f'<figcaption>{kind}{source}</figcaption>'
+  return f'<figure data-cover="{i}"><img src="{prefix}{path}" alt="{alt}" width="{e["width"]}" height="{e["height"]}">{caption}</figure>'
  # Re-resolve every cover against this release. Removed photos must never survive in Services or Gallery.
  for page in [*folder.rglob('index.html'),folder.parent/'gallery/index.html']:
   prefix='../'*len(page.parent.relative_to(OUT).parts)
