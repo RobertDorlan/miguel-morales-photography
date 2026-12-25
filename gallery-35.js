@@ -54,7 +54,6 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
   let room=0,photos=[],index=0,view='grid',gridOffset=0,openedIndex=-1;
   const credit=file=>{
     if(Object.hasOwn(portfolio.drafts||{},file))return portfolio.drafts[file]?t('Private preview · Reviewed','Vista privada · Revisada'):t('Private preview · Pending review','Vista privada · Por revisar');
-    if(portfolio.stockAuthor[file])return t('Sample · Unsplash · ','Muestra · Unsplash · ')+portfolio.stockAuthor[file];
     return '';
   };
   function buildGrid(){

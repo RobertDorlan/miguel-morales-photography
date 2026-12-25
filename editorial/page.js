@@ -42,14 +42,12 @@
       const group = data.collectionPhotos[index];
       const author = f => data.stockAuthor?.[f];
       const own = f => data.originals?.includes(f) || data.drafts?.[f] === true;
-      // Use only images still present in this portfolio, keeping the Unsplash attribution.
+      // Use only images still present in this portfolio.
       const photo = group.find(own) || (wedding && group.find(f=>author(f)==='Jakob Owens')) ||
         group.find(author) || data.collectionPhotos.flat().find(own);
       if(!photo){cover.closest('figure').hidden=true;return;}
       get('collection').textContent = i>=0 && i<7 ? '0'+(index+1)+'  /  '+service.selectedOptions[0].textContent : '';
-      get('credit').textContent = author(photo) ?
-        t('Sample','Muestra')+' · '+author(photo)+' · Unsplash' : '';
-      get('credit').hidden = !author(photo);
+      get('collection').parentElement.hidden = !get('collection').textContent;
       cover.alt = data.imageAlt[photo]?.[es?1:0] || '';
       cover.src = new URL((es?'../../':'../')+photo,location.href).href;
       cover.closest('figure').hidden=false;

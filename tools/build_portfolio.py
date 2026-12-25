@@ -58,14 +58,7 @@ for lang in ('en','es'):
    (x for x in group if x in data['originals']),
    next((x for x in group if x in data['stockAuthor']),group[0]))
   e=inventory[path];alt=html.escape(data['imageAlt'][path][index])
-  caption=''
-  if path in data['stockAuthor']:
-   kind=('Sample','Muestra')[index]
-   source=' · '+html.escape(str(data['stockAuthor'][path]))+' / Unsplash'
-   if page.parent.name in ('services','gallery'):
-    source=f'<span class="source">{source}</span>'
-   caption=f'<figcaption>{kind}{source}</figcaption>'
-  return f'<figure data-cover="{i}"><img src="{prefix}{path}" alt="{alt}" width="{e["width"]}" height="{e["height"]}">{caption}</figure>'
+  return f'<figure data-cover="{i}"><img src="{prefix}{path}" alt="{alt}" width="{e["width"]}" height="{e["height"]}"></figure>'
  # Re-resolve every cover against this release. Removed photos must never survive in Services or Gallery.
  for page in [*folder.rglob('index.html'),folder.parent/'gallery/index.html']:
   prefix='../'*len(page.parent.relative_to(OUT).parts)
