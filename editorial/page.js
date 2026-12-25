@@ -26,7 +26,6 @@
     const hideReview = () => {
       review.hidden=true;
       get('summary').value='';
-      document.querySelector('.insta').hidden=false;
     };
     const refresh = () => {
       const language = new URL(opener.href);
@@ -102,7 +101,6 @@
       try {await navigator.clipboard.writeText(message);copied=true;} catch {} finally {send.disabled=false;}
       if(summary.value!==message || !form.isConnected) return;
       review.hidden=false;
-      document.querySelector('.insta').hidden=true;
       get('status').textContent=copied ?
         t('Copied. Open Instagram, paste the message and send it to @smou_shots.','Consulta copiada. Abre Instagram, pega el mensaje y envíalo a @smou_shots.') :
         t('Copy the text below, then paste it into Instagram and send it to @smou_shots.','Copia el texto de abajo, pégalo en Instagram y envíalo a @smou_shots.');
