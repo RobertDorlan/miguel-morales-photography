@@ -247,7 +247,7 @@ body:not(.in-hall) .bottom #status,body:not(.in-hall) .bottom .progress{display:
 </style>
 <link rel="stylesheet" href="editorial/theme.css?v=46"><link rel="stylesheet" href="editorial/footer.css?v=43">
 <link rel="stylesheet" href="editorial/typography.css?v=43">
-<link rel="stylesheet" href="editorial/experience.css?v=44">
+<link rel="stylesheet" href="editorial/experience.css?v=50">
 
 <style id="hall-motion">
 /* Keep the mask and the shutter on the same composited plane. */
@@ -468,14 +468,7 @@ const neighbours=[-1,1].map(direction=>{
  print.append(label);hallSides.append(print);
  return {direction,print,label,button:$(direction<0?'prev':'next')};
 });
-function indicateSamples(label,i){
- const data=window.SMOU_PORTFOLIO;
- const sample=collectionPhotos[i]?.some(file=>!data.originals.includes(file)&&!Object.hasOwn(data.drafts||{},file));
- if(sample)label.dataset.samples=es?'Con muestras':'Includes samples';
- else delete label.dataset.samples;
-}
 function updateDestinations(){
- indicateSamples($('artCollectionName'),selected);
  for(const {direction,button,label,print} of neighbours){
   const name=names[selected+direction]?.[es?1:0]||'';
   const action=direction<0?(es?'Colección anterior':'Previous collection'):(es?'Colección siguiente':'Next collection');
@@ -483,7 +476,6 @@ function updateDestinations(){
   button.dataset.destinationName=name;
   const compactNames=es?['Bodas','Comercial','Bebés','Retratos','Familia','Eventos','Creativa']:['Weddings','Commercial','Baby','Portraits','Family','Events','Editorial'];
   button.dataset.shortName=compactNames[selected+direction]||'';
-  indicateSamples(label,selected+direction);
   print.hidden=!name;
   label.textContent=name;
   label.classList.toggle('long',name.length>11);
