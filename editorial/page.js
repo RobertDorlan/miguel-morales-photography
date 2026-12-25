@@ -46,7 +46,7 @@
       const photo = group.find(own) || (wedding && group.find(f=>author(f)==='Jakob Owens')) ||
         group.find(author) || data.collectionPhotos.flat().find(own);
       if(!photo){cover.closest('figure').hidden=true;return;}
-      get('collection').textContent = i>=0 && i<7 ? '0'+(index+1)+'  /  '+service.selectedOptions[0].textContent : t('Dublin & Kildare','Dublín y Kildare');
+      get('collection').textContent = i>=0 && i<7 ? '0'+(index+1)+'  /  '+service.selectedOptions[0].textContent : '';
       get('credit').textContent = own(photo) ? '© Miguel Morales' : author(photo) ?
         t('Sample','Muestra')+' · '+author(photo)+' · Unsplash' : t('Preview image','Imagen de muestra');
       cover.alt = data.imageAlt[photo]?.[es?1:0] || '';
@@ -54,6 +54,24 @@
       cover.closest('figure').hidden=false;
     };
     form.hidden = false;
+    for(const input of form.querySelectorAll('input,select,textarea:not([readonly])')){
+      const error=document.createElement('span');
+      error.className='field-error';error.id=input.id+'-error';error.hidden=true;
+      input.after(error);
+      input.setAttribute('aria-describedby',error.id);
+      const clear=()=>{input.setCustomValidity('');error.hidden=true;input.removeAttribute('aria-invalid')};
+      input.addEventListener('input',clear);
+      input.addEventListener('change',clear);
+      input.addEventListener('invalid',e=>{
+        e.preventDefault();
+        input.setAttribute('aria-invalid','true');
+        error.textContent=input.type==='email'?t('Enter a valid email address.','Escribe un correo válido.'):
+          input.type==='date'?t('Choose today or a later date.','Elige hoy o una fecha posterior.'):
+          input===service?t('Choose a session.','Elige una sesión.'):t('Please fill in this field.','Completa este campo.');
+        error.hidden=false;
+        if(input===form.querySelector(':invalid'))input.focus();
+      });
+    }
     service.onchange = () => {hideReview();refresh();};
     refresh();
     form.oninput = e => {e.target.setCustomValidity('');hideReview();};
@@ -90,7 +108,7 @@
         t('Session: ','Sesión: ')+service.selectedOptions[0].textContent,
         date && t('Preferred date: ','Fecha preferida: ')+new Date(date+'T12:00:00').toLocaleDateString(es?'es-ES':'en-IE',{dateStyle:'long'}),
         t('Location: ','Lugar: ')+get('location').value.trim(),
-        t('Email: ','Correo: ')+get('email').value.trim(),
+        get('email').value.trim() && t('Email: ','Correo: ')+get('email').value.trim(),
         '\n'+get('message').value.trim()
       ];
       const summary=get('summary'), message=lines.filter(Boolean).join('\n'), send=form.querySelector('button');
@@ -100,9 +118,14 @@
       let copied=false;
       try {await navigator.clipboard.writeText(message);copied=true;} catch {} finally {send.disabled=false;}
       if(summary.value!==message || !form.isConnected) return;
+      for(const field of form.querySelectorAll('[aria-invalid]')){
+        field.removeAttribute('aria-invalid');
+        get(field.id+'-error').hidden=true;
+      }
       review.hidden=false;
+      review.classList.toggle('copied',copied);
       get('status').textContent=copied ?
-        t('Copied. Open Instagram, paste the message and send it to @smou_shots.','Consulta copiada. Abre Instagram, pega el mensaje y envíalo a @smou_shots.') :
+        t('Copied. Paste the message in a DM to @smou_shots and tap Send.','Consulta copiada. Pégala en un mensaje a @smou_shots y pulsa Enviar.') :
         t('Copy the text below, then paste it into Instagram and send it to @smou_shots.','Copia el texto de abajo, pégalo en Instagram y envíalo a @smou_shots.');
       if(copied) get('status').focus({preventScroll:true});
       else {summary.focus({preventScroll:true});summary.select();}
