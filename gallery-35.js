@@ -54,17 +54,15 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
   let room=0,photos=[],index=0,view='grid',gridOffset=0,openedIndex=-1;
   const credit=file=>{
     if(Object.hasOwn(portfolio.drafts||{},file))return portfolio.drafts[file]?t('Private preview · Reviewed','Vista privada · Revisada'):t('Private preview · Pending review','Vista privada · Por revisar');
-    if(portfolio.originals.includes(file))return t('Photograph by Miguel Morales','Fotografía de Miguel Morales');
-    if(portfolio.stockAuthor[file])return t('Sample · Unsplash · ','Muestra · Unsplash · ')+portfolio.stockAuthor[file];
-    return t('AI preview · Not by Miguel','Muestra de IA · No es obra de Miguel');
+    return '';
   };
   function buildGrid(){
     const fragment=document.createDocumentFragment();
     photos.forEach((file,k)=>{
       const b=document.createElement('button'),im=new Image();
-      const number=document.createElement('small'),source=document.createElement('span');
+      const number=document.createElement('small'),label=credit(file);
       b.type='button';
-      b.setAttribute('aria-label',t('Enlarge photo ','Ampliar foto ')+(k+1)+' · '+alt(file)+' · '+credit(file));
+      b.setAttribute('aria-label',[t('Enlarge photo ','Ampliar foto ')+(k+1),alt(file),label].filter(Boolean).join(' · '));
       im.alt='';im.decoding='async';
       if(k>2&&k!==index){im.loading='lazy';im.fetchPriority='low'}
       im.onerror=()=>{
@@ -73,8 +71,13 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
         im.src=file.startsWith('assets/upload-')?small:small.replace(/\.webp$/,'.jpg');
       };
       im.src=file;
-      number.textContent=f(k+1);source.textContent=credit(file);
-      b.append(im,number,source);
+      number.textContent=f(k+1);
+      b.append(im,number);
+      if(label){
+        const source=document.createElement('span');
+        source.textContent=label;
+        b.append(source);
+      }
       b.onclick=()=>{
         gridOffset=scroller.scrollTop;openedIndex=index=k;
         show('immersive');
@@ -101,7 +104,9 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
     }
     if(current)measureImage();
     main.alt=alt(file);
-    el('gxCredit').textContent=credit(file);
+    const source=el('gxCredit');
+    source.textContent=credit(file);
+    source.hidden=!source.textContent;
     el('gxCount').textContent=f(index+1)+' / '+f(total);
     el('gxCount').setAttribute('aria-label',t('Photo ','Foto ')+(index+1)+t(' of ',' de ')+total);
     root.querySelector('.gx-progress i').style.width=(index+1)/total*100+'%';
