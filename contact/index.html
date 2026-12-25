@@ -11,9 +11,10 @@
 <script defer src="../editorial/navigation.js?v=40"></script>
 <link rel="stylesheet" href="../editorial/layout.css?v=40">
 <script defer src="../portfolio-data.js"></script>
-<script defer src="../editorial/page.js?v=43"></script>
+<script defer src="../editorial/page.js?v=44"></script>
 <link rel="stylesheet" href="../editorial/footer.css?v=43">
 <link rel="stylesheet" href="../editorial/typography.css?v=43">
+<link rel="stylesheet" href="../editorial/experience.css?v=44">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,19 +32,18 @@
 </figure>
 <div class="intro"><p class="kicker">Contact &nbsp; / &nbsp; Dublin &amp; Kildare</p>
 <h1 id="title">Let’s plan <em>your shoot.</em></h1>
-<p>Share your plans and I’ll get back to you about availability.</p></div>
+<p id="steps">Copy your enquiry here, then send it to @smou_shots on Instagram.</p></div>
 <div class="content">
 <form id="request" hidden>
 <div class="fields">
 <label>Name<input id="name" autocomplete="name" required maxlength="70" pattern=".*\S.*"></label>
-<label>Email<input id="email" type="email" autocomplete="email" required maxlength="150"></label>
+<label>Email (optional)<input id="email" type="email" autocomplete="email" maxlength="150"></label>
 <label class="wide">Session<select id="service" required><option value="">Choose a session</option><option value="weddings">Wedding photography</option><option value="commercial">Commercial photography</option><option value="baby">Newborn & baby</option><option value="portrait">Portraits</option><option value="family">Family & maternity</option><option value="events">Events</option><option value="creative">Creative & editorial</option><option value="other">Other</option></select></label>
 <label class="date">Date (optional)<input type="date" id="date"></label>
 <label class="location">Location<input id="location" required maxlength="95"></label>
 <label class="wide">Message<textarea id="message" rows="2" required maxlength="500"></textarea></label>
 </div>
-<button class="action" type="submit" aria-describedby="steps">Copy enquiry for Instagram</button>
-<p class="note" id="steps">Copy your message, then paste it into a DM to @smou_shots and send it there.</p>
+<button class="action" type="submit" aria-describedby="steps">Copy enquiry</button>
 </form>
 <section id="review" hidden>
 <p id="status" role="status" tabindex="-1"></p>

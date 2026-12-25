@@ -84,20 +84,22 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
     grid.replaceChildren(fragment);
   }
   function renderPhoto(){
-    root.classList.remove('gx-fill');resetFit();
+    root.classList.remove('gx-fill','gx-quiet');resetFit();
     const file=photos[index],total=photos.length;
     const current=main.getAttribute('src')===file;
     if(!current){
+      el('gxFit').disabled=true;resetFit();
       el('gxRetry').hidden=true;main.style.opacity='0';
       const loaded=()=>{
         if(main.getAttribute('src')!==file||!main.naturalWidth)return;
-        main.style.opacity='1';el('gxRetry').hidden=true;
+        main.style.opacity='1';el('gxRetry').hidden=true;measureImage();
       };
       main.onload=loaded;
       main.onerror=()=>{el('gxRetry').hidden=false};
       main.src=file;if(main.complete)loaded();
       root.style.setProperty('--image','url("'+new URL(file,document.baseURI).href+'")');
     }
+    if(current)measureImage();
     main.alt=alt(file);
     el('gxCredit').textContent=credit(file);
     el('gxCount').textContent=f(index+1)+' / '+f(total);
@@ -111,6 +113,7 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
     index=(index+step+photos.length)%photos.length;renderPhoto();
   }
   function show(next,initial=false){
+    root.classList.remove('gx-quiet','gx-fill','gx-landscape');
     view=next;root.dataset.layout=view;
     if(view==='immersive'){
       renderPhoto();
@@ -131,11 +134,25 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
     onSelect(index,view);
   }
   function exitView(){
-    if(view==='immersive')show('grid');else onBack();
+    if(view!=='immersive'){onBack();return;}
+    if(history.state?.viewer===room){history.back();return;}
+    show('grid');
+  }
+  function measureImage(){
+    if(view!=='immersive'||!main.naturalHeight)return;
+    const wide=main.naturalWidth>main.naturalHeight;
+    root.style.setProperty('--frame-height',(100*main.naturalHeight/main.naturalWidth)+'vw');
+    root.classList.toggle('gx-landscape',wide);
+    // Filling the frame would magnify a small preview without adding detail.
+    const unavailable=Math.max(main.naturalWidth,main.naturalHeight)<640;
+    if(unavailable)root.classList.remove('gx-fill');
+    el('gxFit').disabled=unavailable;
+    resetFit();
   }
   function resetFit(){
     const fill=root.classList.contains('gx-fill');
-    const name=fill?t('Fit photo','Ver completa'):t('Fill frame','Llenar marco');
+    const name=el('gxFit').disabled?t('Full image · small preview','Foto completa · vista previa pequeña'):
+      fill?t('Fit photo','Ver completa'):t('Fill frame','Llenar marco');
     el('gxFit').innerHTML=icon(fill?'fit':'fill')+'<span>'+name+'</span>';
     el('gxFit').title=name;el('gxFit').setAttribute('aria-label',name);
   }
@@ -156,10 +173,14 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
   document.addEventListener('fullscreenchange',syncFull);
   el('gxBack').onclick=onBack;el('gxExit').onclick=exitView;
   el('gxLanguage').onclick=onLanguage;
-  el('gxFit').onclick=size;main.onclick=size;
+  el('gxFit').onclick=size;main.onclick=()=>{
+    if(view!=='immersive')return;
+    if(root.classList.toggle('gx-quiet'))document.activeElement?.blur();
+  };
   el('gxRetry').onclick=()=>{main.removeAttribute('src');renderPhoto()};
   el('artPrev').onclick=()=>go(-1);el('artNext').onclick=()=>go(1);
   return {
+    restoreGrid(){show('grid')},
     open(i,k,initial){
       room=i;photos=portfolio.collectionPhotos[i];index=Math.min(Math.max(k,0),photos.length-1);
       grid.replaceChildren();gridOffset=0;openedIndex=-1;
@@ -168,13 +189,17 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
       el('gxHint').textContent=n+(n===1?t(' photo',' foto'):t(' photos',' fotos'))+t(' · Select a photo to enlarge',' · Selecciona una foto para ampliarla');
       el('gxTitle').textContent=names[room][es?1:0];
       el('gxContact').href=contact(room);
-      const enquiry=[['Check your date','Consultar fecha'],['Discuss a project','Consultar proyecto'],['Plan a session','Consultar sesión'],['Plan a portrait','Consultar retrato'],['Plan a session','Consultar sesión'],['Check your date','Consultar fecha'],['Discuss an idea','Consultar idea']];
-      el('gxContact').querySelector('span').textContent=enquiry[room][es?1:0];
-      el('gxContact').setAttribute('aria-label',enquiry[room][es?1:0]);
+      const action=t('Check availability','Consultar disponibilidad');
+      el('gxContact').querySelector('span').textContent=action;
+      el('gxContact').setAttribute('aria-label',action);
       show(initial==='immersive'?'immersive':'grid',true);
     },
     close(){if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});root.classList.remove('gx-fill')},
     key(e){
+      if(root.classList.contains('gx-quiet')){
+        root.classList.remove('gx-quiet');
+        if(e.key==='Escape'){e.preventDefault();el('gxExit').focus();return;}
+      }
       if(e.key==='Escape'){e.preventDefault();exitView();return}
       if(e.key==='Home'||e.key==='End'){
         e.preventDefault();index=e.key==='Home'?0:photos.length-1;

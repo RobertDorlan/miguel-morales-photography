@@ -11,9 +11,10 @@
 <script defer src="../../editorial/navigation.js?v=40"></script>
 <link rel="stylesheet" href="../../editorial/layout.css?v=40">
 <script defer src="../../portfolio-data.js"></script>
-<script defer src="../../editorial/page.js?v=43"></script>
+<script defer src="../../editorial/page.js?v=44"></script>
 <link rel="stylesheet" href="../../editorial/footer.css?v=43">
 <link rel="stylesheet" href="../../editorial/typography.css?v=43">
+<link rel="stylesheet" href="../../editorial/experience.css?v=44">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -31,19 +32,18 @@
 </figure>
 <div class="intro"><p class="kicker">Contacto &nbsp; / &nbsp; Dublín y Kildare</p>
 <h1 id="title">Hablemos <em>de tu sesión.</em></h1>
-<p>Cuéntame qué tienes en mente y te confirmaré mi disponibilidad.</p></div>
+<p id="steps">Copia aquí tu consulta y envíala a @smou_shots por Instagram.</p></div>
 <div class="content">
 <form id="request" hidden>
 <div class="fields">
 <label>Nombre<input id="name" autocomplete="name" required maxlength="70" pattern=".*\S.*"></label>
-<label>Correo electrónico<input id="email" type="email" autocomplete="email" required maxlength="150"></label>
+<label>Correo (opcional)<input id="email" type="email" autocomplete="email" maxlength="150"></label>
 <label class="wide">Tipo de sesión<select id="service" required><option value="">Elige una sesión</option><option value="weddings">Bodas</option><option value="commercial">Fotografía comercial</option><option value="baby">Recién nacidos y bebés</option><option value="portrait">Retratos</option><option value="family">Familia y maternidad</option><option value="events">Eventos</option><option value="creative">Creativa y editorial</option><option value="other">Otra sesión</option></select></label>
 <label class="date">Fecha (opcional)<input type="date" id="date"></label>
 <label class="location">Lugar<input id="location" required maxlength="95"></label>
 <label class="wide">Mensaje<textarea id="message" rows="2" required maxlength="500"></textarea></label>
 </div>
-<button class="action" type="submit" aria-describedby="steps">Copiar consulta para Instagram</button>
-<p class="note" id="steps">Copia tu mensaje, pégalo en un mensaje directo a @smou_shots y envíalo allí.</p>
+<button class="action" type="submit" aria-describedby="steps">Copiar consulta</button>
 </form>
 <section id="review" hidden>
 <p id="status" role="status" tabindex="-1"></p>
