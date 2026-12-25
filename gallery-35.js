@@ -30,7 +30,7 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
         <button id="gxRetry" type="button" hidden>${t('Retry image','Reintentar carga')}</button>
       </div>
     </div>
-    <div id="gxGrid" role="group" aria-label="${t('Collection photographs','Fotos de la colección')}"></div>
+    <div id="gxScroll"><div id="gxGrid" role="group" aria-label="${t('Collection photographs','Fotos de la colección')}"></div></div>
     <div class="gx-info">
       <div id="gxCredit"></div>
       <div class="gx-progress" aria-hidden="true"><i></i></div>
@@ -49,7 +49,8 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
   mark.setAttribute('aria-hidden','true');
   mark.removeAttribute('id');mark.removeAttribute('class');logo.append(mark);
   logo.insertAdjacentHTML('beforeend','<b>MIGUEL MORALES<small>SMOU_SHOTS</small></b>');
-  const main=el('gxImage'),grid=el('gxGrid');
+  const main=el('gxImage'),grid=el('gxGrid'),scroller=el('gxScroll');
+  scroller.append(document.getElementById('gridFoot').content.cloneNode(true));
   let room=0,photos=[],index=0,view='grid',gridOffset=0,openedIndex=-1;
   const credit=file=>{
     if(Object.hasOwn(portfolio.drafts||{},file))return portfolio.drafts[file]?t('Private preview · Reviewed','Vista privada · Revisada'):t('Private preview · Pending review','Vista privada · Por revisar');
@@ -75,7 +76,7 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
       number.textContent=f(k+1);source.textContent=credit(file);
       b.append(im,number,source);
       b.onclick=()=>{
-        gridOffset=grid.scrollTop;openedIndex=index=k;
+        gridOffset=scroller.scrollTop;openedIndex=index=k;
         show('immersive');
       };
       fragment.append(b);
@@ -121,10 +122,10 @@ function createExhibition({root,es,portfolio,names,alt,onSelect,onLanguage,onBac
     grid.querySelector('[aria-current]')?.removeAttribute('aria-current');
     const b=grid.children[index];
     b.setAttribute('aria-current','true');
-    grid.scrollTop=gridOffset;
-    const rect=b.getBoundingClientRect(),area=grid.getBoundingClientRect();
+    scroller.scrollTop=gridOffset;
+    const rect=b.getBoundingClientRect(),area=scroller.getBoundingClientRect();
     if(index!==openedIndex&&(rect.top<area.top||rect.bottom>area.bottom)){
-      grid.scrollTop+=rect.top-area.top-10;
+      scroller.scrollTop+=rect.top-area.top-10;
     }
     (initial?el('gxTitle'):b).focus({preventScroll:true});
     onSelect(index,view);
